@@ -13,7 +13,7 @@ export const GitHubModal: React.FC<GitHubModalProps> = ({ isOpen, onClose }) => 
 
   const urls = {
     devUrl: 'https://ais-dev-52fgspwlg7gwz63oc3ec7m-668070792322.asia-east1.run.app',
-    sharedUrl: 'https://ais-pre-52fgspwlg7gwz63oc3ec7m-668070792322.asia-east1.run.app',
+    sharedUrl: 'https://poko-poko-beats.ai.studio',
   };
 
   const handleCopy = (key: string, text: string) => {

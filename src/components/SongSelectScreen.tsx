@@ -349,10 +349,10 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
                     {rpgLevel <= 20 ? '初級コース (基礎ビート編)' : rpgLevel <= 60 ? '中級コース (シンコペーション編)' : '上級コース (プロフィルイン編)'}
                   </span>
                 </div>
-                <h2 className="text-base sm:text-lg font-black text-white mt-1 leading-snug">
+                <h2 className="text-base sm:text-lg font-black text-white mt-1 leading-snug jp-phrase-wrap">
                   {currentLevelConfig?.title || `Level ${rpgLevel}: はじめのドン！`}
                 </h2>
-                <p className="text-xs text-amber-200/90 font-medium mt-1 leading-relaxed">
+                <p className="text-xs text-amber-200/90 font-medium mt-1 leading-relaxed jp-phrase-wrap">
                   {currentLevelConfig?.focusLesson}
                 </p>
               </div>
@@ -452,8 +452,14 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
 
           {/* Mode Switch Helper Card */}
           <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-2">
-            <p className="text-xs text-slate-300">
-              全100曲から好きな曲・難易度（EASY〜MASTER）を選んで演奏したい時はこちら！
+            <p className="text-xs text-slate-300 jp-phrase-wrap leading-relaxed">
+              <span className="inline-block">全100曲から</span>
+              <span className="inline-block">好きな曲・</span>
+              <span className="inline-block">難易度</span>
+              <span className="inline-block">（EASY〜MASTER）を</span>
+              <span className="inline-block">選んで</span>
+              <span className="inline-block">演奏したい時は</span>
+              <span className="inline-block">こちら！</span>
             </p>
             <button
               id="switch-to-song-select-mode-btn"
@@ -461,8 +467,8 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
               onClick={() => setActiveScreenMode('songSelect')}
               className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:opacity-95 text-white font-black text-xs flex items-center justify-center gap-2 mx-auto transition-all shadow-md active:scale-98"
             >
-              <Music2 className="w-4 h-4" />
-              <span>🎵 曲・難易度選択モードへ移動する ➜</span>
+              <Music2 className="w-4 h-4 shrink-0" />
+              <span className="jp-phrase-wrap">🎵 曲・難易度選択モードへ移動する ➜</span>
             </button>
           </div>
 

@@ -10,6 +10,12 @@
   }
 }
 
+.jp-phrase-wrap {
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
 /* Custom visible and interactive scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;

@@ -19,7 +19,7 @@ export const DeviceGateScreen: React.FC<DeviceGateScreenProps> = ({
   };
 
   return (
-    <div className="w-full h-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 select-none relative overflow-hidden">
+    <div className="w-full h-full min-h-full bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 select-none relative overflow-y-auto">
       {/* Background glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -42,11 +42,26 @@ export const DeviceGateScreen: React.FC<DeviceGateScreenProps> = ({
             <Sparkles className="w-3 h-3" />
             Poko-Poko Beats
           </span>
-          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-            スマホ・タブレットでの利用がおすすめです
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight jp-phrase-wrap">
+            <span className="inline-block">スマホ・タブレットでの</span>
+            <span className="inline-block">利用が</span>
+            <span className="inline-block">おすすめです</span>
           </h1>
-          <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-            『Poko-Poko Beats』は、画面を直接タップして演奏するドラム音ゲーです。<strong className="text-pink-300">スマートフォン</strong> や <strong className="text-amber-300">タブレット</strong> でのプレイがおすすめですが、PCブラウザでもそのままお試しいただけます。
+          <p className="text-xs text-slate-300 mt-2 leading-relaxed jp-phrase-wrap">
+            <span className="inline-block">『Poko-Poko Beats』は、</span>
+            <span className="inline-block">画面を</span>
+            <span className="inline-block">直接タップして</span>
+            <span className="inline-block">演奏する</span>
+            <span className="inline-block">ドラム音ゲーです。</span>
+            <strong className="text-pink-300 inline-block">スマートフォン</strong>
+            <span className="inline-block">や</span>
+            <strong className="text-amber-300 inline-block">タブレット</strong>
+            <span className="inline-block">での</span>
+            <span className="inline-block">プレイが</span>
+            <span className="inline-block">おすすめですが、</span>
+            <span className="inline-block">PCブラウザでも</span>
+            <span className="inline-block">そのまま</span>
+            <span className="inline-block">お試しいただけます。</span>
           </p>
         </div>
 
@@ -68,11 +83,20 @@ export const DeviceGateScreen: React.FC<DeviceGateScreenProps> = ({
         {/* Instructions Box */}
         <div className="w-full p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-left space-y-2">
           <div className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-            <Smartphone className="w-4 h-4" />
-            スマホ・タブレットで開くには
+            <Smartphone className="w-4 h-4 shrink-0" />
+            <span className="inline-block">スマホ・タブレットで開くには</span>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            下のURLをコピーして、お手持ちのスマホやタブレットのブラウザで開くと、タッチ操作でより快適に楽しめます。
+          <p className="text-xs text-slate-300 leading-relaxed jp-phrase-wrap">
+            <span className="inline-block">下のURLを</span>
+            <span className="inline-block">コピーして、</span>
+            <span className="inline-block">お手持ちの</span>
+            <span className="inline-block">スマホや</span>
+            <span className="inline-block">タブレットの</span>
+            <span className="inline-block">ブラウザで</span>
+            <span className="inline-block">開くと、</span>
+            <span className="inline-block">タッチ操作で</span>
+            <span className="inline-block">より快適に</span>
+            <span className="inline-block">楽しめます。</span>
           </p>
         </div>
 

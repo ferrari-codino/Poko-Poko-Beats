@@ -40,7 +40,7 @@ import { loadCustomKits, saveCustomKits } from './data/customDrumKits';
 import { Smartphone, Tablet, Sliders, Swords, Sparkles, Info } from 'lucide-react';
 
 const DEV_APP_URL = 'https://ais-dev-52fgspwlg7gwz63oc3ec7m-668070792322.asia-east1.run.app';
-const SHARED_APP_URL = 'https://ais-pre-52fgspwlg7gwz63oc3ec7m-668070792322.asia-east1.run.app';
+const SHARED_APP_URL = 'https://poko-poko-beats.ai.studio';
 
 const DEFAULT_SETTINGS: PlayerSettings = {
   audioOffsetMs: 0,
@@ -386,6 +386,14 @@ export default function App() {
       {/* Cute Floating Decorative Background Dots */}
       <div className="fixed top-12 left-12 w-48 h-48 bg-pink-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="fixed bottom-12 right-12 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Top Credit Strip */}
+      <div className="w-full max-w-6xl px-3 pt-1 pb-0.5 flex items-center justify-center sm:justify-end z-30 shrink-0">
+        <div className="text-[11px] sm:text-xs font-extrabold tracking-wider select-none">
+          <span className="text-sky-300/95">Presented by </span>
+          <span className="text-amber-300">AIisme.net</span>
+        </div>
+      </div>
 
       {/* TOP FLOATING DEVICE MODE & TABLET FUNCTION BAR (端末最適化 ＆ タブレット専用機能バー) */}
       <div className="w-full max-w-6xl px-2 py-1 flex items-center justify-between z-30 text-xs shrink-0">
