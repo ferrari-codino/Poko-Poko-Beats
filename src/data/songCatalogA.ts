@@ -138,10 +138,10 @@ export const CATALOG_A: SongData[] = [
     ratings: { easy: 1, normal: 3, hard: 5, master: 7 },
   }),
 
-  // 7. Over the Rainbow
+  // 7. Rainbow Horizon
   createSong({
     id: 'rainbow_parade',
-    title: 'Over the Rainbow',
+    title: 'Rainbow Horizon',
     subtitle: '虹色スカイパレード',
     genre: 'Uplifting Pop / Parade',
     category: 'J-POP',
@@ -750,10 +750,10 @@ export const CATALOG_A: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 6, master: 8 },
   }),
 
-  // 43. Teenage Riot Spirit
+  // 43. Youth Rebel Spirit
   createSong({
     id: 'punk_riot',
-    title: 'Teenage Riot Spirit',
+    title: 'Youth Rebel Spirit',
     subtitle: '放課後ガレージパンク！',
     genre: 'Melodic Punk / High Speed',
     category: 'ロック',
