@@ -1,0 +1,24 @@
+[
+  {
+    "id": "user-sample",
+    "nickname": "ポコ太ファン",
+    "avatarId": "pokota",
+    "pin": "",
+    "totalPlays": 12,
+    "totalScore": 980000,
+    "starsCount": 24,
+    "personalBests": {
+      "poko_pop": {
+        "hard": {
+          "score": 99420,
+          "rank": "S+",
+          "maxCombo": 148,
+          "accuracy": 99.4,
+          "timestamp": 1797471620780
+        }
+      }
+    },
+    "registeredAt": 1796881220780,
+    "lastLoginAt": 1797486020780
+  }
+]

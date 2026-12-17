@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
+import { validateNickname, UNUSABLE_NICKNAME_ERROR } from "./src/utils/nicknameValidator";
 
 const app = express();
 const PORT = 3000;
@@ -204,8 +205,8 @@ function loadUsers(): UserProfile[] {
       // Seed an initial user
       const defaultUsers: UserProfile[] = [
         {
-          id: "user-taiki",
-          nickname: "たいき君",
+          id: "user-sample",
+          nickname: "ポコ太ファン",
           avatarId: "pokota",
           pin: "",
           totalPlays: 12,
@@ -313,12 +314,13 @@ app.get("/api/users", (req, res) => {
 app.post("/api/auth/register", (req, res) => {
   const { nickname, avatarId, pin } = req.body;
 
-  if (!nickname || typeof nickname !== "string" || !nickname.trim()) {
-    res.status(400).json({ error: "ニックネームを入力してください (必須です)" });
+  const validation = validateNickname(nickname);
+  if (!validation.valid) {
+    res.status(400).json({ error: validation.error || UNUSABLE_NICKNAME_ERROR });
     return;
   }
 
-  const cleanNickname = nickname.trim().substring(0, 16);
+  const cleanNickname = validation.sanitized;
   const cleanAvatar = avatarId || "pokota";
   const cleanPin = pin ? String(pin).trim().substring(0, 6) : "";
 
@@ -497,10 +499,15 @@ app.post("/api/scores", (req, res) => {
     return;
   }
 
-  const cleanName =
-    playerName && typeof playerName === "string" && playerName.trim()
-      ? playerName.trim().substring(0, 16)
-      : "名無しドラマー";
+  let cleanName = "名無しドラマー";
+  if (playerName && typeof playerName === "string" && playerName.trim()) {
+    const validation = validateNickname(playerName);
+    if (!validation.valid) {
+      res.status(400).json({ error: validation.error || UNUSABLE_NICKNAME_ERROR });
+      return;
+    }
+    cleanName = validation.sanitized;
+  }
 
   const newEntry: ScoreEntry = {
     id: `score-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,

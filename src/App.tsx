@@ -31,12 +31,13 @@ import { MyDrumKitModal } from './components/MyDrumKitModal';
 import { AdminLockScreen } from './components/AdminLockScreen';
 import { AdminPanelScreen } from './components/AdminPanelScreen';
 import { DeviceGateScreen } from './components/DeviceGateScreen';
+import { AboutModal } from './components/AboutModal';
 import { drumSynth } from './audio/drumSynth';
 import { getLocalUsers } from './utils/storageFallback';
 import { loadRPGProgress, getRPGLevelConfig } from './data/rpgCurriculum';
 import { detectInitialDeviceMode, savePreferredDeviceMode } from './utils/deviceDetector';
 import { loadCustomKits, saveCustomKits } from './data/customDrumKits';
-import { Smartphone, Tablet, Sliders, Swords, Sparkles } from 'lucide-react';
+import { Smartphone, Tablet, Sliders, Swords, Sparkles, Info } from 'lucide-react';
 
 const DEV_APP_URL = 'https://ais-dev-52fgspwlg7gwz63oc3ec7m-668070792322.asia-east1.run.app';
 const SHARED_APP_URL = 'https://ais-pre-52fgspwlg7gwz63oc3ec7m-668070792322.asia-east1.run.app';
@@ -69,6 +70,7 @@ export default function App() {
   const [isGitHubModalOpen, setIsGitHubModalOpen] = useState<boolean>(false);
   const [isCourseModalOpen, setIsCourseModalOpen] = useState<boolean>(false);
   const [isShowcaseModalOpen, setIsShowcaseModalOpen] = useState<boolean>(false);
+  const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(false);
   const [courseState, setCourseState] = useState<CourseState | null>(null);
   const [existingUsers, setExistingUsers] = useState<any[]>([]);
 
@@ -733,6 +735,29 @@ export default function App() {
           }}
         />
       </main>
+
+      {/* Corner "ご利用について" trigger button (hidden during active drumming) */}
+      {screen !== 'game' && screen !== 'freeplay' && (
+        <button
+          id="open-about-modal-btn"
+          type="button"
+          onClick={() => setIsAboutModalOpen(true)}
+          className={`fixed right-3 z-40 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 shadow-lg backdrop-blur-md text-[11px] font-bold transition active:scale-95 ${
+            screen === 'select' && (isMobileOrTablet || isBypassDeviceGate)
+              ? 'bottom-20 sm:bottom-3'
+              : 'bottom-3'
+          }`}
+        >
+          <Info className="w-3.5 h-3.5 text-cyan-400" />
+          <span>ご利用について</span>
+        </button>
+      )}
+
+      {/* Privacy & Usage Notice Modal */}
+      <AboutModal
+        isOpen={isAboutModalOpen}
+        onClose={() => setIsAboutModalOpen(false)}
+      />
     </div>
   );
 }

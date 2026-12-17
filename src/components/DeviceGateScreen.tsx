@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, Tablet, MonitorX, QrCode, Copy, Check, ExternalLink, Sparkles } from 'lucide-react';
+import { Smartphone, Tablet, Monitor, Copy, Check, Sparkles, Play } from 'lucide-react';
 
 interface DeviceGateScreenProps {
   onBypass?: () => void;
@@ -25,7 +25,7 @@ export const DeviceGateScreen: React.FC<DeviceGateScreenProps> = ({
       <div className="absolute bottom-10 right-10 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative w-full max-w-md bg-slate-900/90 border-2 border-pink-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col items-center text-center space-y-4">
-        {/* Device Restriction Header Icon */}
+        {/* Device Recommendation Header Icon */}
         <div className="relative">
           <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-500 p-0.5 shadow-xl flex items-center justify-center">
             <div className="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center relative">
@@ -33,41 +33,52 @@ export const DeviceGateScreen: React.FC<DeviceGateScreenProps> = ({
                 <Smartphone className="w-8 h-8 text-pink-400 animate-pulse" />
                 <Tablet className="w-6 h-6 text-amber-400" />
               </div>
-              <div className="absolute -top-2 -right-2 p-1 bg-rose-500 rounded-full text-white shadow">
-                <MonitorX className="w-4 h-4 stroke-[3]" />
-              </div>
             </div>
           </div>
         </div>
 
         <div>
-          <span className="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold text-[11px] uppercase tracking-wider inline-flex items-center gap-1 mb-2">
+          <span className="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold text-[11px] tracking-wider inline-flex items-center gap-1 mb-2">
             <Sparkles className="w-3 h-3" />
-            MOBILE & TABLET ONLY
+            Poko-Poko Beats
           </span>
           <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-            スマホ・タブレット専用アプリ 📱
+            スマホ・タブレットでの利用がおすすめです
           </h1>
-          <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-            『ポコポコ・ビーツ』は、タッチ操作によるリアルなドラム演奏体験を最適化するため、<strong className="text-pink-300">スマートフォン</strong> または <strong className="text-amber-300">タブレット端末</strong> 専用となっております。
+          <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+            『Poko-Poko Beats』は、画面を直接タップして演奏するドラム音ゲーです。<strong className="text-pink-300">スマートフォン</strong> や <strong className="text-amber-300">タブレット</strong> でのプレイがおすすめですが、PCブラウザでもそのままお試しいただけます。
           </p>
         </div>
 
+        {/* Play on PC Button */}
+        {onBypass && (
+          <div className="w-full pt-1">
+            <button
+              type="button"
+              onClick={onBypass}
+              className="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:opacity-95 active:scale-98 text-white font-black text-sm shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 transition"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>PCで試す</span>
+              <Monitor className="w-4 h-4 opacity-90" />
+            </button>
+          </div>
+        )}
+
         {/* Instructions Box */}
-        <div className="w-full p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-left space-y-2.5">
+        <div className="w-full p-4 rounded-2xl bg-slate-950/80 border border-slate-800 text-left space-y-2">
           <div className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
             <Smartphone className="w-4 h-4" />
-            スマートフォン / タブレットでプレイする方法
+            スマホ・タブレットで開くには
           </div>
-          <ol className="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
-            <li>お手持ちのスマホまたはiPad等のブラウザでURLを開く</li>
-            <li>またはPCブラウザの「開発者ツール（F12）」で<strong className="text-cyan-300">モバイル端末エミュレーション（端末モード）</strong>を有効にしてリロード</li>
-          </ol>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            下のURLをコピーして、お手持ちのスマホやタブレットのブラウザで開くと、タッチ操作でより快適に楽しめます。
+          </p>
         </div>
 
         {/* URL Copy Button */}
-        <div className="w-full space-y-2">
-          <div className="text-[11px] text-slate-400">アプリURLをコピーしてスマホへ送信:</div>
+        <div className="w-full space-y-1.5">
+          <div className="text-[11px] text-slate-400">共有用URL:</div>
           <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800">
             <input
               type="text"
@@ -85,19 +96,6 @@ export const DeviceGateScreen: React.FC<DeviceGateScreenProps> = ({
             </button>
           </div>
         </div>
-
-        {/* Development Bypass Button (if available) */}
-        {onBypass && (
-          <div className="w-full pt-2 border-t border-slate-800/80 flex flex-col items-center gap-1">
-            <button
-              type="button"
-              onClick={onBypass}
-              className="text-[11px] text-slate-500 hover:text-slate-300 underline transition"
-            >
-              PC画面のまま開発・プレビューを継続する（開発者テスト用）
-            </button>
-          </div>
-        )}
       </div>
     </div>
   );

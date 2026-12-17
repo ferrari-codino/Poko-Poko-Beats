@@ -1,6 +1,6 @@
 {
   "name": "Poko-Poko Beats",
-  "description": "斜めアングルのリアルな3D立体ドラムセットと本格ドラム譜レーンで遊ぶドラムリズムゲーム。初級・中級・上級のRPG育成＆ドラムトレーニング、専属動物コーチによる技術レッスン講評、リアルタイム音源合成完備。",
+  "description": "スマホで遊べる、ドラム音ゲー。全100曲の多彩なリズムと3Dドラムセット、ステップアップレッスンで楽しく演奏しよう。",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

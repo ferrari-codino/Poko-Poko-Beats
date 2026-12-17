@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { MascotId, UserProfile } from '../types';
 import { MASCOTS } from '../data/mascots';
 import { saveLocalUser, getLocalUsers } from '../utils/storageFallback';
-import { X, ArrowLeft, UserCheck } from 'lucide-react';
+import { validateNickname, NICKNAME_MIN_LENGTH, NICKNAME_MAX_LENGTH } from '../utils/nicknameValidator';
+import { X, ArrowLeft } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -30,11 +31,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!nickname.trim()) {
-      setErrorMessage('ニックネームを入力してください！(必須)');
+    const validation = validateNickname(nickname);
+    if (!validation.valid) {
+      setErrorMessage(validation.error || 'この名前は使えません');
       return;
     }
 
+    const cleanNickname = validation.sanitized;
     setIsLoading(true);
     setErrorMessage('');
 
@@ -44,7 +47,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            nickname: nickname.trim(),
+            nickname: cleanNickname,
             avatarId: selectedAvatar,
             pin: pin.trim() || undefined,
           }),
@@ -57,6 +60,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             onLoginSuccess(data.user);
             return;
           }
+        } else if (res.status === 400 || res.status === 403) {
+          const errData = await res.json().catch(() => ({}));
+          setErrorMessage(errData.error || 'この名前は使えません');
+          return;
         }
       } catch {
         // Fallback for static hosting
@@ -65,7 +72,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       // Local user registration fallback
       const localUser: UserProfile = {
         id: `user_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
-        nickname: nickname.trim(),
+        nickname: cleanNickname,
         avatarId: selectedAvatar,
         pin: pin.trim() || undefined,
         totalPlays: 0,
@@ -227,17 +234,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Nickname Input (Required) */}
             <div>
               <label className="block text-xs font-bold text-pink-200 mb-1">
-                ニックネーム <span className="text-rose-400">※必須 (16文字まで)</span>
+                ニックネーム <span className="text-rose-400">※必須 ({NICKNAME_MIN_LENGTH}〜{NICKNAME_MAX_LENGTH}文字)</span>
               </label>
               <input
                 type="text"
-                maxLength={16}
+                minLength={NICKNAME_MIN_LENGTH}
+                maxLength={NICKNAME_MAX_LENGTH}
                 value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-                placeholder="例: たいき君、リズムマスター"
+                onChange={(e) => {
+                  setNickname(e.target.value);
+                  if (errorMessage) setErrorMessage('');
+                }}
+                placeholder="例: ポコファン、リズムっこ"
                 required
                 className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-800/90 border border-pink-400/40 text-white placeholder-slate-400 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pink-400"
               />
+              <p className="mt-1.5 text-[11px] font-bold text-amber-300/95 leading-snug">
+                ⚠️ 本名・メールアドレス・電話番号・SNSのIDは入れないでください
+              </p>
             </div>
 
             {/* Mascot Character Avatar Selection */}
