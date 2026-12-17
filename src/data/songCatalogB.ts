@@ -53,11 +53,11 @@ export const CATALOG_B: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 7, master: 9 },
   }),
 
-  // 54. Ipanema Raindrop
+  // 54. Seaside Bossa Raindrop
   createSong({
     id: 'smooth_bossa_nova',
-    title: 'Ipanema Raindrop',
-    subtitle: '雨上がりのイパネマ',
+    title: 'Seaside Bossa Raindrop',
+    subtitle: '雨上がりの海辺ボサノバ',
     genre: 'Bossa Nova / Acoustic Jazz',
     category: 'ジャズ・ファンク',
     bpm: 125,
@@ -121,10 +121,10 @@ export const CATALOG_B: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 7, master: 9 },
   }),
 
-  // 58. Singin' Swing Express
+  // 58. Swing Express
   createSong({
     id: 'brass_big_band',
-    title: 'Singin\' Swing Express',
+    title: 'Swing Express',
     subtitle: '蒸気機関車のビッグバンド',
     genre: 'Big Band Swing / Fast',
     category: 'ジャズ・ファンク',
