@@ -444,9 +444,9 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
             >
               <div className="flex items-center gap-1.5 text-xs font-black text-amber-300">
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                <span>全国ランキング</span>
+                <span>みんなのランキング</span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-0.5">全国のハイスコアをチェック</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">みんなのハイスコアをチェック</p>
             </button>
           </div>
 
@@ -550,7 +550,7 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
               <span>フリー練習</span>
             </button>
 
-            {/* 4. 全国TOP30ランキング BUTTON */}
+            {/* 4. みんなのTOP30ランキング BUTTON */}
             <button
               id="open-ranking-btn"
               type="button"
@@ -558,7 +558,7 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
               className="flex items-center justify-center gap-1 py-1.5 px-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 text-xs font-bold rounded-2xl border border-slate-800 shadow-sm transition active:scale-95"
             >
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>全国ランキング</span>
+              <span>みんなのランキング</span>
             </button>
           </div>
 

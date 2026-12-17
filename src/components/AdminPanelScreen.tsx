@@ -446,7 +446,7 @@ export const AdminPanelScreen: React.FC<AdminPanelScreenProps> = ({
                 ランキング＆スコア管理
               </h3>
               <p className="text-[11px] text-slate-300 leading-relaxed">
-                全国ランキング（上位30名）のデータ管理や、テストプレイ後のスコアリセットを行えます。
+                みんなのランキング（上位30名）のデータ管理や、テストプレイ後のスコアリセットを行えます。
               </p>
 
               <div className="grid grid-cols-2 gap-2 pt-2">

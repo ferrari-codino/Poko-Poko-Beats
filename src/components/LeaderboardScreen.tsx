@@ -247,6 +247,9 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
         <span>上位30名リアルタイム集計 (ニックネーム表示)</span>
         <span className="text-emerald-400 font-bold">● サーバー同期中</span>
       </div>
+      <p className="mt-1.5 text-[11px] text-slate-300/90 leading-relaxed">
+        ※ サーバー上のランキング記録は、システムの更新・メンテナンス等により予告なくリセットされる場合があります。ご自身の記録はお使いの端末内にも保存されます。
+      </p>
     </div>
   );
 };

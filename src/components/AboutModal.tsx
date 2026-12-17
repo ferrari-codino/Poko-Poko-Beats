@@ -64,13 +64,16 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
               </li>
               <li>
                 <strong className="text-white">保存場所：</strong>
-                お使いの端末のブラウザ内（localStorage / sessionStorage）に保存されます。また、プレイヤー登録・全国ランキング機能でゲームサーバーと接続している場合は、同サーバー上の記録ファイルにも保存・同期されます。
+                お使いの端末のブラウザ内（localStorage / sessionStorage）に保存されます。また、プレイヤー登録・みんなのランキング機能でゲームサーバーと接続している場合は、同サーバー上の記録ファイルにも保存・同期されます。
               </li>
               <li>
                 <strong className="text-white">外部通信について：</strong>
                 画面表示用フォントの読み込み（Google Fonts）を除き、スコアや入力データを外部の広告・解析サービス等へ送信することはありません。
               </li>
             </ul>
+            <p className="text-[11px] text-slate-300 leading-relaxed bg-slate-900/70 border border-slate-800 rounded-xl px-3 py-2">
+              ※ サーバー側に保存された登録情報およびランキングの記録は、システム更新や保守作業に伴い、予告なくリセット（初期化）される場合があります。長期的なデータ保持は保証しておりません。
+            </p>
           </section>
 
           {/* 3. Personal Information Warning */}

@@ -389,6 +389,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         )}
 
+        {/* Reset notice */}
+        <p className="mt-3 text-[11px] text-slate-300/90 leading-relaxed bg-slate-950/50 border border-slate-800/80 rounded-xl px-3 py-2">
+          ※ サーバーに登録されたプレイヤー情報・ランキングは、メンテナンス等により初期化されることがあります。あらかじめご了承ください。
+        </p>
+
         {/* Cancel button if not mandatory */}
         {!isMandatory && onClose && (
           <div className="mt-4 text-center">

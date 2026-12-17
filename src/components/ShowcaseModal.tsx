@@ -360,7 +360,7 @@ export const ShowcaseModal: React.FC<ShowcaseModalProps> = ({
               </div>
               <div className="flex items-center gap-1.5 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800">
                 <span>🏆</span>
-                <span>全100曲全国ランキング</span>
+                <span>全100曲みんなのランキング</span>
               </div>
               <div className="flex items-center gap-1.5 bg-slate-950/70 px-2.5 py-1.5 rounded-xl border border-slate-800">
                 <span>🐱</span>
