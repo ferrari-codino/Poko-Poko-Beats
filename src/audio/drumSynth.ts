@@ -22,7 +22,7 @@ class DrumSynthEngine {
 
   // Material & Pro Acoustic Customization State
   private activeCustomKit: CustomDrumKit | null = null;
-  private moongelDamping: boolean = false; // Blue Moongel damper on snare & toms
+  private mutePadDamping: boolean = false; // Blue mute pad damper on snare & toms
   private sympatheticBuzzEnabled: boolean = true; // Realistic snare wire vibration when kick/toms are struck
   private lastSnareBuzzTime: number = 0;
 
@@ -112,7 +112,7 @@ class DrumSynthEngine {
     }
 
     if (this.currentAmbience === 'vintage') {
-      // Vintage Room: Abbey Road / Led Zeppelin style warm analog room mic reflections
+      // Vintage Room: Studio recording style warm analog room mic reflections
       this.directGain.gain.value = 0.95;
       this.ambienceGain.gain.value = 0.32;
       if (this.ambienceFilter) this.ambienceFilter.frequency.value = 5200;
@@ -196,12 +196,12 @@ class DrumSynthEngine {
     return this.activeCustomKit;
   }
 
-  public setMoongelDamping(enabled: boolean) {
-    this.moongelDamping = enabled;
+  public setMutePadDamping(enabled: boolean) {
+    this.mutePadDamping = enabled;
   }
 
-  public isMoongelDamped(): boolean {
-    return this.moongelDamping;
+  public isMutePadDamped(): boolean {
+    return this.mutePadDamping;
   }
 
   public setSympatheticBuzz(enabled: boolean) {
@@ -428,11 +428,11 @@ class DrumSynthEngine {
       noiseCutoff = 1050;
     }
 
-    // PRO REALISM: Moongel Damper (Blue Gel Patch on Snare Head)
-    if (this.moongelDamping) {
+    // PRO REALISM: Mute Pad Damper (Blue Gel Patch on Snare Head)
+    if (this.mutePadDamping) {
       noiseDecay *= 0.55; // Kills unwanted ring immediately
       bodyDecay *= 0.65;
-      ringFreq = 0; // Moongel absorbs high-frequency hoop ring
+      ringFreq = 0; // Mute pad absorbs high-frequency hoop ring
     }
 
     // 1. Tonal body
@@ -532,8 +532,8 @@ class DrumSynthEngine {
       rimRingDecay += 0.06;
     }
 
-    // Moongel control
-    if (this.moongelDamping) {
+    // Mute pad control
+    if (this.mutePadDamping) {
       rimRingDecay *= 0.6;
     }
 
@@ -931,8 +931,8 @@ class DrumSynthEngine {
       sFreq *= 0.94;
     }
 
-    // Moongel damping
-    if (this.moongelDamping) {
+    // Mute pad damping
+    if (this.mutePadDamping) {
       actualDuration *= 0.65;
     }
 

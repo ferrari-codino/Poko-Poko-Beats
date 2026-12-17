@@ -220,7 +220,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
                     </div>
                     <div className="text-[10px] text-slate-400 truncate flex items-center gap-1 mt-0.5">
                       <Music className="w-3 h-3 text-slate-500" />
-                      {entry.songTitle}
+                      {SONGS.find((s) => s.id === entry.songId)?.title || entry.songTitle}
                     </div>
                   </div>
                 </div>

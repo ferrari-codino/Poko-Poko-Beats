@@ -77,16 +77,16 @@ export const DrumSet: React.FC<DrumSetProps> = ({
   const [rightStickStrike, setRightStickStrike] = useState(false);
   const [ambiencePreset, setAmbiencePresetState] = useState<'dead' | 'vintage' | 'arena'>('vintage');
 
-  // Pro Acoustic Effects: Moongel Damper & Sympathetic Snare Wire Buzz
-  const [moongelEnabled, setMoongelEnabled] = useState(false);
+  // Pro Acoustic Effects: Mute Pad Damper & Sympathetic Snare Wire Buzz
+  const [mutePadEnabled, setMutePadEnabled] = useState(false);
   const [sympatheticBuzzEnabled, setSympatheticBuzzEnabled] = useState(true);
   const [snappyBuzzActive, setSnappyBuzzActive] = useState(false);
   const [proTuningOpen, setProTuningOpen] = useState(false);
 
-  const toggleMoongel = useCallback(() => {
-    setMoongelEnabled((prev) => {
+  const toggleMutePad = useCallback(() => {
+    setMutePadEnabled((prev) => {
       const next = !prev;
-      drumSynth.setMoongelDamping(next);
+      drumSynth.setMutePadDamping(next);
       return next;
     });
   }, []);
@@ -803,7 +803,7 @@ export const DrumSet: React.FC<DrumSetProps> = ({
             </div>
           </div>
         ) : isSnare ? (
-          /* --- 14" SNARE DRUM (DIE-CAST HOOP, COATED WHITE HEAD, MOONGEL, TENSION LUGS) --- */
+          /* --- 14" SNARE DRUM (DIE-CAST HOOP, COATED WHITE HEAD, MUTE PAD, TENSION LUGS) --- */
           <div
             className="relative w-full h-full rounded-full transition-transform shadow-2xl flex items-center justify-center"
             style={{
@@ -869,21 +869,21 @@ export const DrumSet: React.FC<DrumSetProps> = ({
                 <div className="w-2.5 h-2.5 rounded-full bg-slate-400/60" />
               </div>
 
-              {/* Iconic MoonGel Damper Pad (ドラマー御用達！ブルーのムーンジェルミュート - クリックで着脱可能！) */}
+              {/* Mute Damper Pad (ブルーのシリコンミュートパッド - クリックで着脱可能！) */}
               <div
                 onPointerDown={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  toggleMoongel();
+                  toggleMutePad();
                 }}
                 className={`absolute top-2 left-3 rounded transition-all cursor-pointer pointer-events-auto z-30 flex items-center justify-center ${
-                  moongelEnabled
+                  mutePadEnabled
                     ? 'w-3.5 h-2.5 bg-cyan-400/90 border border-cyan-200 shadow-[0_0_8px_rgba(34,211,238,0.85)] scale-110'
                     : 'w-3 h-2 border border-dashed border-cyan-400/40 bg-cyan-950/30 hover:border-cyan-300'
                 }`}
-                title={`Moongel ダンパー: ${moongelEnabled ? '装着中 (倍音タイトカット・クリックで外す)' : '未装着 (クリックで貼る)'}`}
+                title={`ミュートパッド: ${mutePadEnabled ? '装着中 (倍音タイトカット・クリックで外す)' : '未装着 (クリックで貼る)'}`}
               >
-                {!moongelEnabled && (
+                {!mutePadEnabled && (
                   <span className="text-[5px] text-cyan-300 font-mono block -mt-0.5 leading-none opacity-80">+gel</span>
                 )}
               </div>
@@ -969,11 +969,11 @@ export const DrumSet: React.FC<DrumSetProps> = ({
               {/* Head Center Clear Reflection */}
               <div className="w-[32%] h-[32%] rounded-full border border-slate-500/30 bg-white/5 pointer-events-none" />
 
-              {/* Tom Moongel Patch when active */}
-              {moongelEnabled && (
+              {/* Tom Mute Pad Patch when active */}
+              {mutePadEnabled && (
                 <div
                   className="absolute top-2 left-3 w-3 h-2 rounded bg-cyan-400/85 border border-cyan-200 shadow-[0_0_6px_rgba(34,211,238,0.7)] pointer-events-none"
-                  title="Moongel装着中"
+                  title="ミュートパッド装着中"
                 />
               )}
             </div>
@@ -1267,22 +1267,22 @@ export const DrumSet: React.FC<DrumSetProps> = ({
 
       {/* PRO ACOUSTIC CONTROLS & TECHNIQUE HUD (Top-Left) */}
       <div className="absolute top-2 left-2 z-40 flex items-center gap-1.5 bg-slate-950/85 backdrop-blur-sm px-2 py-1 rounded-xl border border-slate-700/80 shadow-md">
-        {/* Moongel Damper Toggle */}
+        {/* Mute Pad Damper Toggle */}
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            toggleMoongel();
+            toggleMutePad();
           }}
           className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-bold transition-all ${
-            moongelEnabled
+            mutePadEnabled
               ? 'bg-cyan-500 text-slate-950 font-black shadow-[0_0_8px_rgba(34,211,238,0.7)]'
               : 'text-slate-400 hover:text-cyan-300 hover:bg-slate-800 border border-slate-700/60'
           }`}
-          title="Moongel ミュートダンパー着脱 (倍音をタイトに引き締め)"
+          title="ミュートパッド着脱 (倍音をタイトに引き締め)"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-sm" />
-          <span>GEL {moongelEnabled ? 'ON' : 'OFF'}</span>
+          <span>GEL {mutePadEnabled ? 'ON' : 'OFF'}</span>
         </button>
 
         {/* Sympathetic Snare Wire Buzz Toggle */}
@@ -1421,14 +1421,14 @@ export const DrumSet: React.FC<DrumSetProps> = ({
             <div className="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-cyan-300 flex items-center gap-1">
-                  <span>🟦</span> Moongel ダンパー (ジェルミュート)
+                  <span>🟦</span> ミュートパッド (ジェルミュート)
                 </span>
                 <button
                   type="button"
-                  onClick={toggleMoongel}
+                  onClick={toggleMutePad}
                   className="px-2 py-0.5 rounded bg-cyan-900/60 text-cyan-200 text-[9px] font-bold border border-cyan-400/50"
                 >
-                  {moongelEnabled ? '装着中 (ON)' : '取り外す (OFF)'}
+                  {mutePadEnabled ? '装着中 (ON)' : '取り外す (OFF)'}
                 </button>
               </div>
               <p className="text-[10px] text-slate-400 leading-tight">

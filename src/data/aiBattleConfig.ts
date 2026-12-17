@@ -68,7 +68,7 @@ export const AI_LEVEL_PROFILES: Record<AILevel, AILevelProfile> = {
   },
   master: {
     level: 'master',
-    title: '達人AI',
+    title: 'マスターAI',
     name: 'マスター・ポコ太',
     animal: 'クマ 🐻',
     avatarId: 'pokota',

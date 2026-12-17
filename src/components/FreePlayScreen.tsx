@@ -313,7 +313,7 @@ export const FreePlayScreen: React.FC<FreePlayScreenProps> = ({ settings, onBack
         <span>・</span>
         <span>ハイハット消音 [P]</span>
         <span>・</span>
-        <span>Moongelミュート [GEL]</span>
+        <span>ミュートパッド [GEL]</span>
       </div>
     </div>
   );

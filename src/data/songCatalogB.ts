@@ -19,11 +19,11 @@ export const CATALOG_B: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 6, master: 8 },
   }),
 
-  // 52. Blue Note Coffee
+  // 52. Midnight Jazz Coffee
   createSong({
     id: 'blue_note_club',
-    title: 'Blue Note Coffee',
-    subtitle: '煙煙る深夜のブルーノート',
+    title: 'Midnight Jazz Coffee',
+    subtitle: '煙煙る深夜のジャズカフェ',
     genre: 'Bebop Jazz / Swing',
     category: 'ジャズ・ファンク',
     bpm: 135,
@@ -109,7 +109,7 @@ export const CATALOG_B: SongData[] = [
     id: 'shibuya_fusion',
     title: 'Tokyo Highway 90s',
     subtitle: '首都高レインボーフュージョン',
-    genre: 'Jazz Fusion / Casiopea Style',
+    genre: 'Jazz Fusion / Fusion Jazz Funk',
     category: 'ジャズ・ファンク',
     bpm: 132,
     timeSignature: '4/4',
@@ -150,7 +150,7 @@ export const CATALOG_B: SongData[] = [
     duration: 40,
     colorTheme: 'from-rose-400 to-purple-600',
     previewColor: '#fb7185',
-    description: '少しレイドバックした独特のヨレ感（ディラ・フィール）。極上のタメを味わおう。',
+    description: '少しレイドバックした独特のヨレ感（よれたヒップホップ系ビート）。極上のタメを味わおう。',
     synthTheme: 'ballad',
     ratings: { easy: 1, normal: 3, hard: 5, master: 7 },
   }),
@@ -172,11 +172,11 @@ export const CATALOG_B: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 6, master: 8 },
   }),
 
-  // 61. Hammond B3 Stomp
+  // 61. Organ Groove Stomp
   createSong({
     id: 'organ_jazz_funk',
-    title: 'Hammond B3 Stomp',
-    subtitle: '唸るハモンドオルガン・ストンプ',
+    title: 'Organ Groove Stomp',
+    subtitle: '唸るヴィンテージオルガン・ストンプ',
     genre: 'Soul Jazz / Blues Funk',
     category: 'ジャズ・ファンク',
     bpm: 114,
@@ -415,12 +415,12 @@ export const CATALOG_B: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 7, master: 9 },
   }),
 
-  // 75. Sakura Taiko Storm
+  // 75. Cherry Blossom Storm
   createSong({
     id: 'sakura_taiko_storm',
-    title: 'Sakura Taiko Storm',
-    subtitle: '千本桜の大太鼓乱舞',
-    genre: '和太鼓ロック / Taiko Rock',
+    title: 'Cherry Blossom Storm',
+    subtitle: '夜桜舞う大太鼓乱舞',
+    genre: '和太鼓ロック / Big Drum Rock',
     category: '和風・伝統',
     bpm: 165,
     timeSignature: '4/4',
@@ -590,7 +590,7 @@ export const CATALOG_B: SongData[] = [
     id: 'taiko_drills_battle',
     title: 'Two Dragons Taiko',
     subtitle: '双龍激突・大太鼓連打',
-    genre: 'Taiko Battle / Intensive',
+    genre: 'Big Drum Battle / Intensive',
     category: '和風・伝統',
     bpm: 170,
     timeSignature: '4/4',

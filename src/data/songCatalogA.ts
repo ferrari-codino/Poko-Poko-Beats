@@ -36,11 +36,11 @@ export const CATALOG_A: SongData[] = [
     ratings: { easy: 2, normal: 3, hard: 5, master: 7 },
   }),
 
-  // 3. パンジー
+  // 3. Spring Garden
   createSong({
     id: 'pansy',
-    title: 'パンジー',
-    subtitle: 'イエロー・パンジー・ブルーム',
+    title: 'Spring Garden',
+    subtitle: '陽だまりのスプリング・ブルーム',
     genre: 'J-POP / Acoustic Rock',
     category: 'J-POP',
     bpm: 106,
@@ -48,7 +48,7 @@ export const CATALOG_A: SongData[] = [
     duration: 38,
     colorTheme: 'from-amber-400 via-orange-500 to-yellow-400',
     previewColor: '#f59e0b',
-    description: '色鮮やかに咲き誇るパンジーのように、温かく爽やかな風を感じる王道8ビートポップス！',
+    description: '色鮮やかに咲き誇る花々のように、温かく爽やかな風を感じる王道8ビートポップス！',
     synthTheme: 'pansy',
     ratings: { easy: 1, normal: 3, hard: 5, master: 7 },
   }),
@@ -376,10 +376,10 @@ export const CATALOG_A: SongData[] = [
     ratings: { easy: 3, normal: 6, hard: 8, master: 10 },
   }),
 
-  // 21. Pixel Invader Assault
+  // 21. Pixel Meteor Rush
   createSong({
     id: 'space_invaders',
-    title: 'Pixel Invader Assault',
+    title: 'Pixel Meteor Rush',
     subtitle: '8ビット銀河防衛戦',
     genre: 'Arcade Retro / Action',
     category: 'アニメ・ゲーム',
@@ -478,11 +478,11 @@ export const CATALOG_A: SongData[] = [
     ratings: { easy: 2, normal: 4, hard: 6, master: 8 },
   }),
 
-  // 27. Turbo Kart Championship
+  // 27. Turbo Racer Cup
   createSong({
     id: 'kart_drift',
-    title: 'Turbo Kart Championship',
-    subtitle: 'レインボーカートGP・白熱のドリフト',
+    title: 'Turbo Racer Cup',
+    subtitle: 'レインボーサーキットGP・白熱のドリフト',
     genre: 'Racing Game / Funky Fusion',
     category: 'アニメ・ゲーム',
     bpm: 168,
@@ -490,16 +490,16 @@ export const CATALOG_A: SongData[] = [
     duration: 35,
     colorTheme: 'from-rose-500 to-amber-500',
     previewColor: '#f43f5e',
-    description: 'コーナーを滑り抜けるカートレース！スラップベースと軽快なシンバルワーク！',
+    description: 'コーナーを滑り抜ける白熱レース！スラップベースと軽快なシンバルワーク！',
     synthTheme: 'fusion',
     ratings: { easy: 3, normal: 5, hard: 7, master: 9 },
   }),
 
-  // 28. Floating Castle in the Sky
+  // 28. Cloud Island Adventure
   createSong({
     id: 'sky_island_ruins',
-    title: 'Floating Castle in the Sky',
-    subtitle: '天空の浮島ラピス',
+    title: 'Cloud Island Adventure',
+    subtitle: '天空の浮島アドベンチャー',
     genre: 'Fantasy Waltz / 3/4拍子',
     category: 'アニメ・ゲーム',
     bpm: 138,
@@ -597,11 +597,11 @@ export const CATALOG_A: SongData[] = [
     ratings: { easy: 2, normal: 5, hard: 7, master: 9 },
   }),
 
-  // 34. Akina Downhill 160
+  // 34. Midnight Pass 160
   createSong({
     id: 'eurobeat_initial',
-    title: 'Akina Downhill 160',
-    subtitle: '峠のハチロク・ユーロビート',
+    title: 'Midnight Pass 160',
+    subtitle: '真夜中の峠・ユーロビート',
     genre: 'Eurobeat / 160BPM',
     category: 'EDM・クラブ',
     bpm: 162,
@@ -677,7 +677,7 @@ export const CATALOG_A: SongData[] = [
     duration: 36,
     colorTheme: 'from-zinc-700 to-slate-900',
     previewColor: '#3f3f46',
-    description: 'TB-303のうねりとストイックなキックドラム。無心でリズムを刻み込むダークテクノ。',
+    description: 'アシッド系シンセベースのうねりとストイックなキックドラム。無心でリズムを刻み込むダークテクノ。',
     synthTheme: 'edm',
     ratings: { easy: 2, normal: 4, hard: 6, master: 8 },
   }),

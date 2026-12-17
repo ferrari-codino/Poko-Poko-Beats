@@ -19,7 +19,7 @@ export const IdeasScreen: React.FC<IdeasScreenProps> = ({ onBack }) => {
       title: '2. ドラム音色キットの着せ替え (Skins & Sound Kits)',
       badge: 'カスタマイズ性',
       description:
-        'スタンダードなロックドラム以外に、「808 Trap/HipHop」「重厚ヘヴィメタル」「和太鼓＆パーカッション」「ピコピコ8-bit チップチューン」など、スキンとシンセ音色を切り替え可能にし、楽曲ごとの没入感を高めます。',
+        'スタンダードなロックドラム以外に、「トラップ＆ヒップホップ」「重厚ヘヴィメタル」「和太鼓＆パーカッション」「ピコピコ8-bit チップチューン」など、スキンとシンセ音色を切り替え可能にし、楽曲ごとの没入感を高めます。',
     },
     {
       icon: <Bot className="w-5 h-5 text-purple-400" />,

@@ -3,7 +3,7 @@ import { UserProfile, LeaderboardEntry } from '../types';
 const INITIAL_FALLBACK_SCORES: LeaderboardEntry[] = [
   {
     id: "seed_1",
-    playerName: "🥁 ポコ田 達人",
+    playerName: "🥁 ポコ田 ビート",
     avatarId: "pokota",
     songId: "poko_pop",
     songTitle: "Poko-Poko Pop!",

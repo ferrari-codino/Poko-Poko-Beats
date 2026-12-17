@@ -79,7 +79,7 @@ export const ShowcaseModal: React.FC<ShowcaseModalProps> = ({
     setActiveAmbience(preset);
     drumSynth.setAmbiencePreset(preset);
     drumSynth.playDrum('snare');
-    setDemoStatus(`🎙️ 空間リバーブを [${preset === 'dead' ? '70s Dead Studio' : preset === 'vintage' ? 'Abbey Road Vintage Room' : 'Live Concert Arena'}] に変更！`);
+    setDemoStatus(`🎙️ 空間リバーブを [${preset === 'dead' ? '70s Dead Studio' : preset === 'vintage' ? 'スタジオ録音風 Vintage Room' : 'Live Concert Arena'}] に変更！`);
     setTimeout(() => setDemoStatus(''), 2000);
   };
 
@@ -274,7 +274,7 @@ export const ShowcaseModal: React.FC<ShowcaseModalProps> = ({
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 mt-1 leading-relaxed mb-2">
-                    70年代風ドライな密閉ブース、アビイ・ロード風の温かいスタジオ反射音、スタジアム・アリーナの大規模リバーブをリアルタイム切り替え！
+                    70年代風ドライな密閉ブース、スタジオ録音風の温かい部屋鳴り反射音、スタジアム・アリーナの大規模リバーブをリアルタイム切り替え！
                   </p>
                   <div className="flex items-center gap-2">
                     <button

@@ -4,7 +4,7 @@ export const MASCOTS: Record<MascotId, MascotConfig> = {
   pokota: {
     id: 'pokota',
     name: 'ポコ太',
-    characterTitle: 'たいこグマ',
+    characterTitle: 'ぽんぽこグマ',
     animal: 'クマ',
     emoji: '🐻',
     avatarBg: 'bg-amber-400',
@@ -47,7 +47,7 @@ export const MASCOTS: Record<MascotId, MascotConfig> = {
     themeColor: '#10b981',
     description: 'お腹をポンポコ叩いてリズムをとるのが得意なお祭り大好きタヌキ。',
     cheerQuotes: {
-      idle: ['ポンポコリン！お祭りの始まりじゃ！🏮', '腹鼓の達人、ポン吉に任せるポン！', '太鼓のリズムで盛り上がるポン！'],
+      idle: ['ポンポコリン！お祭りの始まりじゃ！🏮', '腹鼓が得意、ポン吉に任せるポン！', '太鼓のリズムで盛り上がるポン！'],
       good: ['イイ音鳴ってるポン！🏮✨', 'お見事お見事！ポンポコ〜！', 'ドンピシャじゃ！'],
       combo: ['大連打じゃ！お祭り騒ぎじゃポン！🎉', 'コンボが止まらんポン！祭りだワッショイ！', '神がかった腕前じゃ！'],
       fever: ['ドカンと花火フィーバーじゃポン！大盤振る舞い！🎆', 'お祭りフィーバー全開！たたけ叩け〜！🥁'],

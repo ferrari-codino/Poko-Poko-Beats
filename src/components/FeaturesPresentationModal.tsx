@@ -158,7 +158,7 @@ export const FeaturesPresentationModal: React.FC<FeaturesPresentationModalProps>
       icon: <Sliders className="w-6 h-6 text-pink-400" />,
       highlights: [
         '胴（シェル）の素材: ナチュラルメイプル、ピアノブラック、スパークル等',
-        'ヘッド（打面）: ヴィンテージコーテッド、クリアエバンス、ブラックメッシュ',
+        'ヘッド（打面）: ヴィンテージコーテッド、クリアヘッド、ブラックメッシュ',
         'ハードウェア: 光輝くクローム、精悍なブラックニッケル、絢爛なゴールド',
         'ニックネームを付けて最大5台まで保存可能！ワンタップで即座に切替',
       ],
@@ -200,7 +200,7 @@ export const FeaturesPresentationModal: React.FC<FeaturesPresentationModalProps>
       icon: <Swords className="w-6 h-6 text-purple-400" />,
       highlights: [
         'プレイヤーのドラムセットの右側にリアルタイムで叩く小型AIドラムセットが登場',
-        '入門・中級・上級・達人の4段階のAI難易度を自由に変更可能',
+        '入門・中級・上級・マスターの4段階のAI難易度を自由に変更可能',
         'AIには自然な人間的ゆらぎと失敗率（勝率約30%設計）を搭載し白熱バトルを実現',
         'リアルタイムでスコア差を表示！追いつけ追い越せのゲーム性',
       ],

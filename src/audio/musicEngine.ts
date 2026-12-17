@@ -379,7 +379,7 @@ class MusicEngine {
         melody: [659.25, 587.33, 523.25, 440.00, 493.88, 587.33, 659.25, 783.99],
       },
       marigold: {
-        // 「パンジー」王道カノン進行 (D - A/C# - Bm - F#m - G - D/F# - Em7 - A7)
+        // 「Spring Garden」王道カノン進行 (D - A/C# - Bm - F#m - G - D/F# - Em7 - A7)
         chords: [
           [293.66, 369.99, 440.00], // D (D4, F#4, A4)
           [277.18, 329.63, 440.00], // A/C# (C#4, E4, A4)
@@ -403,7 +403,7 @@ class MusicEngine {
         ],
       },
       pansy: {
-        // 「パンジー」王道カノン進行 (D - A/C# - Bm - F#m - G - D/F# - Em7 - A7)
+        // 「Spring Garden」王道カノン進行 (D - A/C# - Bm - F#m - G - D/F# - Em7 - A7)
         chords: [
           [293.66, 369.99, 440.00], // D (D4, F#4, A4)
           [277.18, 329.63, 440.00], // A/C# (C#4, E4, A4)
