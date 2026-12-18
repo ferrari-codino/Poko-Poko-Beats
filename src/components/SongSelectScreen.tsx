@@ -16,7 +16,6 @@ import {
   Zap,
   Flame,
   Search,
-  Github,
   Shield,
   Layers,
   Swords,
@@ -34,14 +33,12 @@ interface SongSelectScreenProps {
   currentUser?: UserProfile | null;
   onOpenMyPage: () => void;
   onOpenSwitchUser: () => void;
-  onOpenGitHub?: () => void;
   onOpenAdmin?: () => void;
   onOpenCourseModal: () => void;
   onStartRandomGame?: () => void;
   onOpenRPGModal?: () => void;
   onStartRPGLevel?: (level: number, songOverride?: SongData) => void;
   rpgLevel?: number;
-  onOpenShowcase?: () => void;
   onOpenMyDrumSet?: () => void;
   aiBattleEnabled?: boolean;
   onToggleAIBattle?: () => void;
@@ -60,14 +57,12 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
   currentUser,
   onOpenMyPage,
   onOpenSwitchUser,
-  onOpenGitHub,
   onOpenAdmin,
   onOpenCourseModal,
   onStartRandomGame,
   onOpenRPGModal,
   onStartRPGLevel,
   rpgLevel = 1,
-  onOpenShowcase,
   onOpenMyDrumSet,
   aiBattleEnabled = false,
   onToggleAIBattle,

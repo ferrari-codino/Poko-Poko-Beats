@@ -21,10 +21,8 @@ import { FreePlayScreen } from './components/FreePlayScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { MyPageScreen } from './components/MyPageScreen';
 import { AuthModal } from './components/AuthModal';
-import { GitHubModal } from './components/GitHubModal';
 import { CourseSelectModal } from './components/CourseSelectModal';
 import { RPGCourseModal } from './components/RPGCourseModal';
-import { ShowcaseModal } from './components/ShowcaseModal';
 import { FeaturesPresentationModal } from './components/FeaturesPresentationModal';
 import { MyDrumKitModal } from './components/MyDrumKitModal';
 import { AdminLockScreen } from './components/AdminLockScreen';
@@ -66,9 +64,7 @@ export default function App() {
   // User Authentication & Profile
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
-  const [isGitHubModalOpen, setIsGitHubModalOpen] = useState<boolean>(false);
   const [isCourseModalOpen, setIsCourseModalOpen] = useState<boolean>(false);
-  const [isShowcaseModalOpen, setIsShowcaseModalOpen] = useState<boolean>(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(false);
   const [courseState, setCourseState] = useState<CourseState | null>(null);
   const [existingUsers, setExistingUsers] = useState<any[]>([]);
@@ -540,10 +536,8 @@ export default function App() {
             currentUser={currentUser}
             onOpenMyPage={() => setScreen('mypage')}
             onOpenSwitchUser={() => setIsAuthModalOpen(true)}
-            onOpenGitHub={() => setIsGitHubModalOpen(true)}
             onOpenAdmin={() => setScreen('admin')}
             onOpenCourseModal={() => setIsCourseModalOpen(true)}
-            onOpenShowcase={() => setIsFeaturesPresentationOpen(true)}
             onOpenMyDrumSet={() => setIsMyDrumKitModalOpen(true)}
             aiBattleEnabled={deviceMode === 'tablet' && aiBattleEnabled}
             deviceMode={deviceMode}
@@ -679,12 +673,6 @@ export default function App() {
           existingUsers={existingUsers}
         />
 
-        {/* GitHub Integration & App URLs Modal */}
-        <GitHubModal
-          isOpen={isGitHubModalOpen}
-          onClose={() => setIsGitHubModalOpen(false)}
-        />
-
         {/* Course Mode Selector Modal */}
         <CourseSelectModal
           isOpen={isCourseModalOpen}
@@ -702,16 +690,6 @@ export default function App() {
           }}
           rpgProgress={rpgProgress}
           onStartLevel={handleStartRPGLevel}
-        />
-
-        {/* Poko-poko Beats Spectacular Showcase Presentation Modal */}
-        <ShowcaseModal
-          isOpen={isShowcaseModalOpen}
-          onClose={() => setIsShowcaseModalOpen(false)}
-          onStartPlaying={() => {
-            setIsShowcaseModalOpen(false);
-            setScreen('select');
-          }}
         />
 
         {/* Poko-poko Beats 感動の派手な新機能プレゼンテーションモーダル */}

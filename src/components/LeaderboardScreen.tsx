@@ -38,7 +38,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
           return;
         }
       }
-      // Fallback for static hosting (Vercel / GitHub Pages)
+      // Fallback for static hosting
       setEntries(getLocalScores(selectedSongId, selectedDifficulty));
     } catch {
       // Fallback on network failure or static environment
