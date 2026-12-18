@@ -19,7 +19,6 @@ import { ResultScreen } from './components/ResultScreen';
 import { LeaderboardScreen } from './components/LeaderboardScreen';
 import { FreePlayScreen } from './components/FreePlayScreen';
 import { SettingsScreen } from './components/SettingsScreen';
-import { IdeasScreen } from './components/IdeasScreen';
 import { MyPageScreen } from './components/MyPageScreen';
 import { AuthModal } from './components/AuthModal';
 import { GitHubModal } from './components/GitHubModal';
@@ -538,7 +537,6 @@ export default function App() {
             onOpenLeaderboard={() => setScreen('leaderboard')}
             onOpenFreePlay={() => setScreen('freeplay')}
             onOpenSettings={() => setScreen('calibration')}
-            onOpenIdeas={() => setScreen('ideas')}
             currentUser={currentUser}
             onOpenMyPage={() => setScreen('mypage')}
             onOpenSwitchUser={() => setIsAuthModalOpen(true)}
@@ -671,8 +669,6 @@ export default function App() {
             onOpenFeaturesPresentation={() => setIsFeaturesPresentationOpen(true)}
           />
         )}
-
-        {screen === 'ideas' && <IdeasScreen onBack={() => setScreen('select')} />}
 
         {/* User Auth / Nickname Registration Modal */}
         <AuthModal

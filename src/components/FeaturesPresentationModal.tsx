@@ -244,7 +244,7 @@ export const FeaturesPresentationModal: React.FC<FeaturesPresentationModalProps>
         '音符が来る最大1.5秒前からドラムパッドが優しく光る「親切アプローチリング」',
         '音楽ゲーム感覚で直感的に叩ける本格五線譜スクロールレーン',
         'ミリ秒精度のグルーヴ診断（ジャスト / 突っ込み / タメ）でドラマーとしての腕前を可視化',
-        '全50段階のRPGカリキュラムと個性あふれる4匹のマスコットコーチが応援',
+        '全100段階のステップアップカリキュラムと個性あふれる3匹の専属コーチが応援',
       ],
       drumSound: () => {
         drumSynth.playDrum('hihatClosed');

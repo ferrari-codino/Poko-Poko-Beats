@@ -31,7 +31,6 @@ interface SongSelectScreenProps {
   onOpenLeaderboard: () => void;
   onOpenFreePlay: () => void;
   onOpenSettings: () => void;
-  onOpenIdeas: () => void;
   currentUser?: UserProfile | null;
   onOpenMyPage: () => void;
   onOpenSwitchUser: () => void;
@@ -58,7 +57,6 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
   onOpenLeaderboard,
   onOpenFreePlay,
   onOpenSettings,
-  onOpenIdeas,
   currentUser,
   onOpenMyPage,
   onOpenSwitchUser,
@@ -217,18 +215,6 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
               </span>
             </button>
           )}
-
-          <button
-            id="open-ideas-btn"
-            type="button"
-            onClick={onOpenIdeas}
-            className="px-2 py-1.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-bold border border-amber-500/40 flex items-center gap-1 transition shadow-sm"
-            title="面白さUP改善提案"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span className="hidden sm:inline">面白さUP提案</span>
-            <span className="sm:hidden">提案</span>
-          </button>
 
           <button
             id="open-settings-btn"

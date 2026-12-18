@@ -339,6 +339,5 @@ export type GameScreen =
   | 'freeplay'
   | 'calibration'
   | 'mypage'
-  | 'ideas'
   | 'admin';
 
