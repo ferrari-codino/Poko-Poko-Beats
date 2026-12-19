@@ -472,7 +472,7 @@ export const SongSelectScreen: React.FC<SongSelectScreenProps> = ({
               type="button"
               onClick={() => {
                 if (onStartRPGLevel) {
-                  onStartRPGLevel(rpgLevel || 1);
+                  onStartRPGLevel(rpgLevel || 1, selectedSong);
                 } else if (onOpenRPGModal) {
                   onOpenRPGModal();
                 }

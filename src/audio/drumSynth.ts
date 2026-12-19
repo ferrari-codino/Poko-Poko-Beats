@@ -25,21 +25,33 @@ class DrumSynthEngine {
   private mutePadDamping: boolean = false; // Blue mute pad damper on snare & toms
   private sympatheticBuzzEnabled: boolean = true; // Realistic snare wire vibration when kick/toms are struck
   private lastSnareBuzzTime: number = 0;
+  private pendingMasterVolume: number = 0.9;
+  private pendingDrumVolume: number = 0.95;
 
   public init() {
     if (!this.ctx) {
       const AudioContextClass =
         window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioContextClass();
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextClass) {
+        console.warn('Web Audio API is not supported in this browser');
+        return;
+      }
+
+      try {
+        this.ctx = new AudioContextClass();
+      } catch (e) {
+        console.warn('Failed to create AudioContext', e);
+        return;
+      }
 
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.9;
+      this.masterGain.gain.value = this.pendingMasterVolume;
       this.masterGain.connect(this.ctx.destination);
 
       // Drum master summing node
       this.drumGain = this.ctx.createGain();
-      this.drumGain.gain.value = 0.95;
+      this.drumGain.gain.value = this.pendingDrumVolume;
 
       // Direct Dry Mic Path
       this.directGain = this.ctx.createGain();
@@ -70,9 +82,27 @@ class DrumSynthEngine {
       this.generateNoiseBuffer();
     }
 
-    if (this.ctx && this.ctx.state === 'suspended') {
+    if (this.ctx && (this.ctx.state === 'suspended' || (this.ctx.state as string) === 'interrupted')) {
       this.ctx.resume().catch(() => {});
     }
+  }
+
+  public unlockAudio() {
+    this.init();
+    if (!this.ctx) return;
+
+    if (this.ctx.state === 'suspended' || (this.ctx.state as string) === 'interrupted') {
+      this.ctx.resume().catch(() => {});
+    }
+
+    // Play a 1-sample silent buffer inside a user gesture to reliably unlock iOS Safari Web Audio
+    try {
+      const buffer = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
+      const source = this.ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.ctx.destination);
+      source.start(0);
+    } catch {}
   }
 
   public getContext(): AudioContext | null {
@@ -84,8 +114,10 @@ class DrumSynthEngine {
   }
 
   public setVolumes(master: number, drum: number) {
-    if (this.masterGain) this.masterGain.gain.value = Math.max(0, Math.min(1, master));
-    if (this.drumGain) this.drumGain.gain.value = Math.max(0, Math.min(1, drum));
+    this.pendingMasterVolume = Math.max(0, Math.min(1, master));
+    this.pendingDrumVolume = Math.max(0, Math.min(1, drum));
+    if (this.masterGain) this.masterGain.gain.value = this.pendingMasterVolume;
+    if (this.drumGain) this.drumGain.gain.value = this.pendingDrumVolume;
   }
 
   // ==========================================

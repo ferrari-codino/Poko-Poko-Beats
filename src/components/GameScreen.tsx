@@ -146,35 +146,42 @@ export const GameScreen: React.FC<GameScreenProps> = ({
   const notesRef = useRef<RhythmNote[]>([]);
   const scoreStateRef = useRef<ScoreState>(scoreState);
   scoreStateRef.current = scoreState;
+  const updateNotesAndGlowsRef = useRef<(time: number) => void>(() => {});
+  const handleSongCompleteRef = useRef<() => void>(() => {});
 
-  // Initialize and start song
-  useEffect(() => {
-    let rawNotes: RhythmNote[] = [];
+  const buildActiveNotes = useCallback(() => {
     if (rpgLevel && rpgConfig) {
-      rawNotes = generateRPGLevelNotes(rpgLevel, rpgConfig, song).map((n) => ({
+      return generateRPGLevelNotes(rpgLevel, rpgConfig, song).map((n) => ({
         ...n,
-        hit: false,
-        missed: false,
-      }));
-    } else {
-      rawNotes = song.difficulties[difficulty].notes.map((n, idx) => ({
-        ...n,
-        id: `note-${idx}-${n.part}-${n.time.toFixed(3)}`,
         hit: false,
         missed: false,
       }));
     }
+    return song.difficulties[difficulty].notes.map((n, idx) => ({
+      ...n,
+      id: `note-${idx}-${n.part}-${n.time.toFixed(3)}`,
+      hit: false,
+      missed: false,
+    }));
+  }, [song, difficulty, rpgLevel, rpgConfig]);
+
+  // Initialize and start song
+  useEffect(() => {
+    const rawNotes = buildActiveNotes();
 
     notesRef.current = rawNotes;
     setNotes(rawNotes);
+    setCurrentTime(0);
+    setSongProgress(0);
     setScoreState((prev) => ({
       ...prev,
       totalNotes: rawNotes.length,
     }));
 
-    // Apply audio settings
+    // Apply audio settings (preserved even if AudioContext initializes lazily)
     drumSynth.setVolumes(settings.masterVolume, settings.drumVolume);
     musicEngine.setBgmVolume(settings.musicVolume);
+    drumSynth.unlockAudio();
 
     // Prepare effective song with custom BPM and duration for RPG curriculum
     const effectiveDuration =
@@ -196,11 +203,11 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       (time, progress) => {
         setCurrentTime(time);
         setSongProgress(progress);
-        updateNotesAndGlows(time);
+        updateNotesAndGlowsRef.current(time);
       },
       () => {
         // Song completed
-        handleSongComplete();
+        handleSongCompleteRef.current();
       },
       settings.audioOffsetMs / 1000
     );
@@ -208,7 +215,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
     return () => {
       musicEngine.stop();
     };
-  }, [song, difficulty, rpgLevel, activeBpm]);
+  }, [song, difficulty, rpgLevel, activeBpm, buildActiveNotes]);
 
   // Dynamic hit detection window & miss threshold calculation
   const getTimingWindows = useCallback(() => {
@@ -341,6 +348,8 @@ export const GameScreen: React.FC<GameScreenProps> = ({
     },
     [approachWindow, settings.audioOffsetMs, settings.drumLayout, rpgLevel, isAIBattleActive, selectedAILevel, getTimingWindows]
   );
+
+  updateNotesAndGlowsRef.current = updateNotesAndGlows;
 
   const triggerFeedback = (type: JudgmentType, part: DrumPartId, offsetMs?: number) => {
     let exclamation: string | undefined = undefined;
@@ -541,9 +550,11 @@ export const GameScreen: React.FC<GameScreenProps> = ({
     musicEngine.stop();
     onFinishGame(scoreStateRef.current, notesRef.current);
   };
+  handleSongCompleteRef.current = handleSongComplete;
 
   const togglePause = () => {
     if (isPaused) {
+      drumSynth.unlockAudio();
       musicEngine.resume();
       setIsPaused(false);
     } else {
@@ -554,7 +565,24 @@ export const GameScreen: React.FC<GameScreenProps> = ({
 
   const handleRestart = () => {
     musicEngine.stop();
+    drumSynth.unlockAudio();
     setIsPaused(false);
+    setCurrentTime(0);
+    setSongProgress(0);
+    setFeedbacks([]);
+    setLastJudgment(null);
+    setGrooveBadge(null);
+    setActiveGlows({
+      kick: { glowIntensity: 0, approachProgress: 0 },
+      snare: { glowIntensity: 0, approachProgress: 0 },
+      hihatClosed: { glowIntensity: 0, approachProgress: 0 },
+      hihatOpen: { glowIntensity: 0, approachProgress: 0 },
+      tomHigh: { glowIntensity: 0, approachProgress: 0 },
+      tomLow: { glowIntensity: 0, approachProgress: 0 },
+      tomFloor: { glowIntensity: 0, approachProgress: 0 },
+      crash: { glowIntensity: 0, approachProgress: 0 },
+      ride: { glowIntensity: 0, approachProgress: 0 },
+    });
     aiProcessedNotesRef.current.clear();
     setAiLastHitPart(null);
     setAiLastJudgment(null);
@@ -567,6 +595,9 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       good: 0,
       miss: 0,
     });
+    const rawNotes = buildActiveNotes();
+    notesRef.current = rawNotes;
+    setNotes(rawNotes);
     setScoreState({
       score: 0,
       combo: 0,
@@ -575,28 +606,39 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       great: 0,
       good: 0,
       miss: 0,
-      totalNotes: song.difficulties[difficulty].notes.length,
+      totalNotes: rawNotes.length,
       accuracy: 100,
       grooveGauge: 0,
       isFever: false,
+      grooveStats: {
+        rushCount: 0,
+        justCount: 0,
+        laybackCount: 0,
+        avgOffsetMs: 0,
+        timingType: 'just',
+      },
     });
-    const rawNotes = song.difficulties[difficulty].notes.map((n, idx) => ({
-      ...n,
-      id: `note-${idx}-${n.part}-${n.time.toFixed(3)}`,
-      hit: false,
-      missed: false,
-    }));
-    notesRef.current = rawNotes;
-    setNotes(rawNotes);
+    const effectiveDuration =
+      rpgLevel && rawNotes.length > 0
+        ? Math.ceil(Math.max(...rawNotes.map((n) => n.time)) + 2.5)
+        : song.duration;
+    setTotalDuration(effectiveDuration);
+    const effectiveSong: SongData = {
+      ...song,
+      bpm: activeBpm,
+      duration: effectiveDuration,
+    };
     musicEngine.startSong(
-      song,
+      effectiveSong,
       difficulty,
       (time, progress) => {
         setCurrentTime(time);
         setSongProgress(progress);
-        updateNotesAndGlows(time);
+        updateNotesAndGlowsRef.current(time);
       },
-      handleSongComplete,
+      () => {
+        handleSongCompleteRef.current();
+      },
       settings.audioOffsetMs / 1000
     );
   };
@@ -615,7 +657,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full min-h-[580px] flex flex-col justify-between p-2 sm:p-4 bg-slate-950 select-none">
+    <div className="relative w-full h-full min-h-0 flex flex-col justify-between p-1.5 sm:p-4 bg-slate-950 select-none overflow-y-auto overflow-x-hidden">
       {/* TOP HUD BAR */}
       <div className="w-full max-w-lg mx-auto flex flex-col gap-1.5 z-20">
         {/* LEVEL STATUS ROW: USER LEVEL (ALWAYS DISPLAYED) & ACTIVE GAME LEVEL (DURING PLAY) */}
@@ -776,7 +818,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
       </div>
 
       {/* CENTER STAGE: 3D-ANGLED DRUM SET & AI BATTLE MINI DRUM SET (画面最適化＆高占有率) */}
-      <div className={`relative flex-1 w-full max-w-7xl mx-auto flex ${isAIBattleActive ? 'flex-col lg:flex-row items-center justify-center gap-3' : 'items-center justify-center'} my-0.5 px-1 sm:px-3`}>
+      <div className={`relative flex-1 min-h-0 w-full max-w-7xl mx-auto flex ${isAIBattleActive ? 'flex-col lg:flex-row items-center justify-center gap-3' : 'items-center justify-center'} my-0.5 px-1 sm:px-3`}>
         {/* Flashy Judgment, Combo & English Exclamations Feedback */}
         <HitBurstEffect
           feedbacks={feedbacks}

@@ -64,6 +64,13 @@ export default function App() {
   // User Authentication & Profile
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [isAuthSkipped, setIsAuthSkipped] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('pokopoko_auth_skipped') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [isCourseModalOpen, setIsCourseModalOpen] = useState<boolean>(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState<boolean>(false);
   const [courseState, setCourseState] = useState<CourseState | null>(null);
@@ -253,6 +260,10 @@ export default function App() {
   const handleLoginSuccess = (user: UserProfile) => {
     setCurrentUser(user);
     setIsAuthModalOpen(false);
+    setIsAuthSkipped(false);
+    try {
+      sessionStorage.removeItem('pokopoko_auth_skipped');
+    } catch {}
     try {
       localStorage.setItem('pokopoko_user_id', user.id);
     } catch {}
@@ -269,14 +280,20 @@ export default function App() {
     } catch {}
   };
 
+  const handleCloseAuthModal = () => {
+    setIsAuthModalOpen(false);
+    if (!currentUser && existingUsers.length === 0) {
+      setIsAuthSkipped(true);
+      try {
+        sessionStorage.setItem('pokopoko_auth_skipped', 'true');
+      } catch {}
+    }
+  };
+
   // Pre-initialize and resume Web Audio AudioContext on any user interaction
   useEffect(() => {
     const unlockAudio = () => {
-      drumSynth.init();
-      const ctx = drumSynth.getContext();
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
+      drumSynth.unlockAudio();
     };
 
     const eventTypes = ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'keydown', 'click'];
@@ -295,7 +312,7 @@ export default function App() {
     setActiveRPGLevel(null);
     setCourseState(null);
     setAiBattleEnabled(false); // 選んで演奏モードではAI対戦は動作させない
-    drumSynth.init();
+    drumSynth.unlockAudio();
     setScreen('game');
   };
 
@@ -307,7 +324,7 @@ export default function App() {
       setSelectedSong(newCourse.songsQueue[0]);
     }
     setSelectedDifficulty(newCourse.difficulty);
-    drumSynth.init();
+    drumSynth.unlockAudio();
     setScreen('game');
   };
 
@@ -319,7 +336,7 @@ export default function App() {
     setActiveRPGLevel(level);
     setCourseState(null);
     setIsRPGModalOpen(false);
-    drumSynth.init();
+    drumSynth.unlockAudio();
     setScreen('game');
   };
 
@@ -344,7 +361,7 @@ export default function App() {
 
     setSelectedSong(nextSong);
     setSelectedDifficulty(courseState.difficulty);
-    drumSynth.init();
+    drumSynth.unlockAudio();
     setScreen('game');
   };
 
@@ -375,9 +392,16 @@ export default function App() {
   };
 
   const activeKit = customKits.find((k) => k.id === activeKitId) || customKits[0];
+  const isAuthMandatory =
+    !currentUser &&
+    existingUsers.length === 0 &&
+    !isAuthSkipped &&
+    screen === 'select' &&
+    (isMobileOrTablet || isBypassDeviceGate) &&
+    (!isDevEnvironment || isAdminAuthenticated);
 
   return (
-    <div className="w-full h-full min-h-[100dvh] bg-gradient-to-br from-indigo-950 via-slate-950 to-purple-950 text-slate-100 flex flex-col items-center justify-start sm:justify-center p-0 sm:p-2 overflow-x-hidden font-sans">
+    <div className="w-full h-[100dvh] max-h-[100dvh] bg-gradient-to-br from-indigo-950 via-slate-950 to-purple-950 text-slate-100 flex flex-col items-center justify-start sm:justify-center p-0 sm:p-2 overflow-hidden font-sans">
       {/* Cute Floating Decorative Background Dots */}
       <div className="fixed top-12 left-12 w-48 h-48 bg-pink-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="fixed bottom-12 right-12 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -559,7 +583,7 @@ export default function App() {
               setActiveRPGLevel(null);
               const randomSong = SONGS[Math.floor(Math.random() * SONGS.length)];
               setSelectedSong(randomSong);
-              drumSynth.init();
+              drumSynth.unlockAudio();
               setScreen('game');
             }}
           />
@@ -664,15 +688,6 @@ export default function App() {
           />
         )}
 
-        {/* User Auth / Nickname Registration Modal */}
-        <AuthModal
-          isOpen={isAuthModalOpen || (!currentUser && existingUsers.length === 0 && screen === 'select')}
-          isMandatory={!currentUser && existingUsers.length === 0}
-          onClose={() => setIsAuthModalOpen(false)}
-          onLoginSuccess={handleLoginSuccess}
-          existingUsers={existingUsers}
-        />
-
         {/* Course Mode Selector Modal */}
         <CourseSelectModal
           isOpen={isCourseModalOpen}
@@ -734,6 +749,15 @@ export default function App() {
           <span>ご利用について</span>
         </button>
       )}
+
+      {/* User Auth / Nickname Registration Modal (rendered at root so backdrop always covers full viewport) */}
+      <AuthModal
+        isOpen={isAuthModalOpen || isAuthMandatory}
+        isMandatory={isAuthMandatory && !isAuthModalOpen}
+        onClose={handleCloseAuthModal}
+        onLoginSuccess={handleLoginSuccess}
+        existingUsers={existingUsers}
+      />
 
       {/* Privacy & Usage Notice Modal */}
       <AboutModal

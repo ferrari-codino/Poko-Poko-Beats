@@ -1047,8 +1047,8 @@ export const DrumSet: React.FC<DrumSetProps> = ({
       ref={containerRef}
       className={`relative w-full ${
         deviceMode === 'smartphone'
-          ? 'max-w-2xl h-full min-h-[250px] sm:min-h-[380px]'
-          : 'max-w-5xl h-full min-h-[420px] sm:min-h-[520px]'
+          ? 'max-w-2xl h-full min-h-[250px] sm:min-h-[360px]'
+          : 'max-w-5xl h-full min-h-[280px] sm:min-h-[360px] lg:min-h-[460px]'
       } mx-auto flex items-center justify-center p-0.5 sm:p-2 select-none touch-none`}
       style={{
         perspective: '1000px', // Authentic deep 3D perspective

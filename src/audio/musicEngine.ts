@@ -25,13 +25,16 @@ class MusicEngine {
   private onTimeUpdateCallback: ((time: number, progress: number) => void) | null = null;
   private onSongEndCallback: (() => void) | null = null;
   private bgmGain: GainNode | null = null;
+  private pendingBgmVolume: number = 0.85;
+  private audioClockActive: boolean = false;
+  private fallbackStartPerfMs: number = 0;
 
   public init() {
     drumSynth.init();
     const ctx = drumSynth.getContext();
     if (ctx && !this.bgmGain) {
       this.bgmGain = ctx.createGain();
-      this.bgmGain.gain.value = 0.85;
+      this.bgmGain.gain.value = this.pendingBgmVolume;
       const master = drumSynth.getMasterGain();
       if (master) {
         this.bgmGain.connect(master);
@@ -42,9 +45,48 @@ class MusicEngine {
   }
 
   public setBgmVolume(val: number) {
+    this.pendingBgmVolume = Math.max(0, Math.min(1, val));
     if (this.bgmGain) {
-      this.bgmGain.gain.value = Math.max(0, Math.min(1, val));
+      this.bgmGain.gain.value = this.pendingBgmVolume;
     }
+  }
+
+  private getBeatsPerMeasure(song: SongData): number {
+    return song.timeSignature.startsWith('3')
+      ? 3
+      : song.timeSignature.startsWith('6')
+      ? 6
+      : song.timeSignature.startsWith('7')
+      ? 7
+      : 4;
+  }
+
+  private getFallbackElapsedSeconds(): number {
+    return Math.max(0, (performance.now() - this.fallbackStartPerfMs) / 1000);
+  }
+
+  private syncClockIfRunning(ctx: AudioContext | null): boolean {
+    if (!ctx || ctx.state !== 'running') {
+      if (this.audioClockActive) {
+        // AudioContext was suspended/interrupted mid-song: hand off smoothly to wall-clock fallback
+        const elapsed = Math.max(0, ctx ? ctx.currentTime - this.startTime : 0);
+        this.fallbackStartPerfMs = performance.now() - elapsed * 1000;
+        this.audioClockActive = false;
+      }
+      return false;
+    }
+
+    if (!this.audioClockActive) {
+      // Transition from fallback clock to hardware audio clock seamlessly without losing position
+      const fallbackElapsed = this.getFallbackElapsedSeconds();
+      this.startTime = ctx.currentTime - fallbackElapsed;
+      this.audioClockActive = true;
+      if (this.currentSong) {
+        const measureDuration = (60 / this.currentSong.bpm) * this.getBeatsPerMeasure(this.currentSong);
+        this.lastScheduledMeasure = Math.max(0, Math.floor(fallbackElapsed / measureDuration));
+      }
+    }
+    return true;
   }
 
   public startSong(
@@ -52,11 +94,13 @@ class MusicEngine {
     difficulty: Difficulty,
     onTimeUpdate: (time: number, progress: number) => void,
     onSongEnd: () => void,
-    offsetSeconds: number = 0
+    _offsetSeconds: number = 0
   ) {
     this.init();
     const ctx = drumSynth.getContext();
-    if (!ctx) return;
+    if (ctx && (ctx.state === 'suspended' || (ctx.state as string) === 'interrupted')) {
+      ctx.resume().catch(() => {});
+    }
 
     this.stop();
 
@@ -67,9 +111,17 @@ class MusicEngine {
     this.isPlaying = true;
     this.isPaused = false;
 
-    // Start with a small lookahead buffer (0.12s) for audio pipeline stabilization
-    const startAudioTime = ctx.currentTime + 0.12;
-    this.startTime = startAudioTime;
+    // Start with a small lookahead buffer (0.12s) for audio pipeline stabilization.
+    // If AudioContext is still suspended (e.g., iOS Safari autoplay policy), fall back to
+    // performance.now() so gameplay progresses immediately and syncs audio once running.
+    this.fallbackStartPerfMs = performance.now() + 120;
+    if (ctx && ctx.state === 'running') {
+      this.startTime = ctx.currentTime + 0.12;
+      this.audioClockActive = true;
+    } else {
+      this.startTime = 0;
+      this.audioClockActive = false;
+    }
     this.lastScheduledMeasure = 0;
 
     // Schedule guide clicks & drum notes for the song
@@ -87,24 +139,26 @@ class MusicEngine {
       scheduledTime: n.time,
     }));
 
-    // Initial non-blocking lookahead schedule
+    // Initial non-blocking lookahead schedule (skipped until AudioContext is running)
     this.scheduleAhead();
 
     this.startTickLoop(song.duration);
   }
 
   public getCurrentTime(): number {
-    const ctx = drumSynth.getContext();
-    if (!ctx || !this.isPlaying) return 0;
+    if (!this.isPlaying) return 0;
     if (this.isPaused) return this.pauseTime;
-    const elapsed = ctx.currentTime - this.startTime;
-    return Math.max(0, elapsed);
+    const ctx = drumSynth.getContext();
+    if (this.syncClockIfRunning(ctx) && ctx) {
+      return Math.max(0, ctx.currentTime - this.startTime);
+    }
+    return this.getFallbackElapsedSeconds();
   }
 
   public pause() {
     if (!this.isPlaying || this.isPaused) return;
-    this.isPaused = true;
     this.pauseTime = this.getCurrentTime();
+    this.isPaused = true;
     this.clearAllSynths();
     if (this.animationFrameId) {
       cancelAnimationFrame(this.animationFrameId);
@@ -115,14 +169,22 @@ class MusicEngine {
   public resume() {
     if (!this.isPlaying || !this.isPaused || !this.currentSong) return;
     const ctx = drumSynth.getContext();
-    if (!ctx) return;
+    if (ctx && (ctx.state === 'suspended' || (ctx.state as string) === 'interrupted')) {
+      ctx.resume().catch(() => {});
+    }
 
     this.isPaused = false;
-    this.startTime = ctx.currentTime - this.pauseTime;
+    this.fallbackStartPerfMs = performance.now() - this.pauseTime * 1000;
+    if (ctx && ctx.state === 'running') {
+      this.startTime = ctx.currentTime - this.pauseTime;
+      this.audioClockActive = true;
+    } else {
+      this.audioClockActive = false;
+    }
 
     const bpm = this.currentSong.bpm;
     const beatSec = 60 / bpm;
-    const beatsPerMeasure = this.currentSong.timeSignature.startsWith('3') ? 3 : this.currentSong.timeSignature.startsWith('6') ? 6 : this.currentSong.timeSignature.startsWith('7') ? 7 : 4;
+    const beatsPerMeasure = this.getBeatsPerMeasure(this.currentSong);
     const measureDuration = beatSec * beatsPerMeasure;
     this.lastScheduledMeasure = Math.max(0, Math.floor(this.pauseTime / measureDuration));
 
@@ -133,6 +195,7 @@ class MusicEngine {
   public stop() {
     this.isPlaying = false;
     this.isPaused = false;
+    this.audioClockActive = false;
     this.lastScheduledMeasure = 0;
     this.clearAllSynths();
     if (this.animationFrameId) {
@@ -186,7 +249,7 @@ class MusicEngine {
   private scheduleAhead() {
     if (!this.isPlaying || this.isPaused || !this.currentSong) return;
     const ctx = drumSynth.getContext();
-    if (!ctx || !this.bgmGain) return;
+    if (!ctx || !this.bgmGain || !this.syncClockIfRunning(ctx)) return;
 
     // Periodically prune expired audio nodes
     const now = ctx.currentTime;
@@ -549,30 +612,31 @@ class MusicEngine {
   private synthesizeSynthBass(targetTime: number, freq: number, duration: number) {
     const ctx = drumSynth.getContext();
     if (!ctx || !this.bgmGain) return;
+    const safeStart = Math.max(targetTime, ctx.currentTime);
 
     const osc = ctx.createOscillator();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
     osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(freq, targetTime);
+    osc.frequency.setValueAtTime(freq, safeStart);
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(320, targetTime);
-    filter.frequency.exponentialRampToValueAtTime(90, targetTime + duration);
+    filter.frequency.setValueAtTime(320, safeStart);
+    filter.frequency.exponentialRampToValueAtTime(90, safeStart + duration);
 
-    gain.gain.setValueAtTime(0.24, targetTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, targetTime + duration);
+    gain.gain.setValueAtTime(0.24, safeStart);
+    gain.gain.exponentialRampToValueAtTime(0.001, safeStart + duration);
 
     osc.connect(filter);
     filter.connect(gain);
     gain.connect(this.bgmGain);
 
-    osc.start(targetTime);
-    osc.stop(targetTime + duration + 0.05);
+    osc.start(safeStart);
+    osc.stop(safeStart + duration + 0.05);
 
     this.synthNodes.push({
-      stopTime: targetTime + duration + 0.05,
+      stopTime: safeStart + duration + 0.05,
       stop: () => {
         try {
           osc.stop();
@@ -585,29 +649,30 @@ class MusicEngine {
   private synthesizeChordTone(targetTime: number, freq: number, duration: number) {
     const ctx = drumSynth.getContext();
     if (!ctx || !this.bgmGain) return;
+    const safeStart = Math.max(targetTime, ctx.currentTime);
 
     const osc = ctx.createOscillator();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, targetTime);
+    osc.frequency.setValueAtTime(freq, safeStart);
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1100, targetTime);
+    filter.frequency.setValueAtTime(1100, safeStart);
 
-    gain.gain.setValueAtTime(0.12, targetTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, targetTime + duration);
+    gain.gain.setValueAtTime(0.12, safeStart);
+    gain.gain.exponentialRampToValueAtTime(0.001, safeStart + duration);
 
     osc.connect(filter);
     filter.connect(gain);
     gain.connect(this.bgmGain);
 
-    osc.start(targetTime);
-    osc.stop(targetTime + duration + 0.05);
+    osc.start(safeStart);
+    osc.stop(safeStart + duration + 0.05);
 
     this.synthNodes.push({
-      stopTime: targetTime + duration + 0.05,
+      stopTime: safeStart + duration + 0.05,
       stop: () => {
         try {
           osc.stop();
@@ -620,6 +685,7 @@ class MusicEngine {
   private synthesizeLeadNote(targetTime: number, freq: number, duration: number) {
     const ctx = drumSynth.getContext();
     if (!ctx || !this.bgmGain) return;
+    const safeStart = Math.max(targetTime, ctx.currentTime);
 
     // Dual-oscillator lead synthesizer (warm pulse/saw + detuned sine) for clearly audible, vibrant melody
     const osc1 = ctx.createOscillator();
@@ -628,33 +694,33 @@ class MusicEngine {
     const gain = ctx.createGain();
 
     osc1.type = 'sawtooth';
-    osc1.frequency.setValueAtTime(freq, targetTime);
+    osc1.frequency.setValueAtTime(freq, safeStart);
 
     // Warm sub/fundamental layer with subtle chorusing detune (+3 cents)
     osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq, targetTime);
-    osc2.detune.setValueAtTime(4, targetTime);
+    osc2.frequency.setValueAtTime(freq, safeStart);
+    osc2.detune.setValueAtTime(4, safeStart);
 
     // Dynamic lowpass filter to let the melody cut through cleanly without harshness
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(freq * 3.5, 4800), targetTime);
+    filter.frequency.setValueAtTime(Math.min(freq * 3.5, 4800), safeStart);
     filter.Q.value = 2.0;
 
     // Musical ADSR envelope for clear lead presence
     const attackTime = 0.015;
     const peakVolume = 0.38;
-    gain.gain.setValueAtTime(0.0001, targetTime);
-    gain.gain.linearRampToValueAtTime(peakVolume, targetTime + attackTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, targetTime + duration);
+    gain.gain.setValueAtTime(0.0001, safeStart);
+    gain.gain.linearRampToValueAtTime(peakVolume, safeStart + attackTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, safeStart + duration);
 
     osc1.connect(filter);
     osc2.connect(filter);
     filter.connect(gain);
     gain.connect(this.bgmGain);
 
-    osc1.start(targetTime);
-    osc2.start(targetTime);
-    const stopTime = targetTime + duration + 0.06;
+    osc1.start(safeStart);
+    osc2.start(safeStart);
+    const stopTime = safeStart + duration + 0.06;
     osc1.stop(stopTime);
     osc2.stop(stopTime);
 

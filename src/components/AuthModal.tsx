@@ -317,7 +317,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 {isLoading ? '登録中...' : '🥁 登録してドラムを始める！'}
               </button>
 
-              {onClose && (
+              {isMandatory && (
+                <button
+                  type="button"
+                  onClick={handleGuestPlay}
+                  className="w-full py-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-xs border border-slate-600/80 transition flex items-center justify-center gap-1.5 active:scale-98"
+                >
+                  <span>登録せずにゲストとして遊ぶ（スキップ）</span>
+                </button>
+              )}
+
+              {onClose && !isMandatory && (
                 <button
                   type="button"
                   onClick={onClose}
@@ -325,16 +335,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>登録せずにもどる</span>
-                </button>
-              )}
-
-              {isMandatory && !onClose && (
-                <button
-                  type="button"
-                  onClick={handleGuestPlay}
-                  className="w-full py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs border border-slate-700 transition flex items-center justify-center gap-1.5 active:scale-98"
-                >
-                  <span>登録せずにゲストとして遊ぶ（スキップ）</span>
                 </button>
               )}
             </div>
